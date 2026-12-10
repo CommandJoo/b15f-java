@@ -1,9 +1,18 @@
 #include <jni.h>
 #include "../include/de_b15f_B15F.h"
+#include "../include/b15f.h"
 
 JNIEXPORT jobject JNICALL Java_de_b15f_B15F_getInstance
-  (JNIEnv*, jclass) {
-    return nullptr;
+  (JNIEnv* env, jclass cls) {
+      B15F& b15f = B15F::getInstance();
+
+      jmethodID cons = env->GetMethodID(cls, "<init>", "(J)V");
+      if (cons == nullptr) {
+                return nullptr;
+      }
+
+      jlong handle = reinterpret_cast<jlong>(&b15f);
+      return env->NewObject(cls, cons, handle);
 }
 
 JNIEXPORT void JNICALL Java_de_b15f_B15F_reconnect

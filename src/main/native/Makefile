@@ -9,5 +9,5 @@ all:
 		$(FILE) \
 		-L. \
 		-lb15fdrv \
-		-Wl,-rpath,'$$ORIGIN/..' \
+		-Wl,-rpath,'$$ORIGIN' \
 		-o build/libb15f.so
